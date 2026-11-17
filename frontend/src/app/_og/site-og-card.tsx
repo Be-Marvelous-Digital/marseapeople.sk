@@ -11,6 +11,7 @@ import {
   PAPER,
   getImageSource,
   loadArchivo,
+  toJpegResponse,
 } from './og-card';
 
 const ABYSS = '#061321';
@@ -72,7 +73,7 @@ export async function renderSiteOgCard() {
     text && { name: 'Archivo', data: text, weight: 500 as const },
   ].filter((font) => font !== null);
 
-  return new ImageResponse(
+  const card = new ImageResponse(
     <div
       style={{
         position: 'relative',
@@ -192,4 +193,5 @@ export async function renderSiteOgCard() {
     </div>,
     { ...OG_SIZE, fonts },
   );
+  return toJpegResponse(card);
 }

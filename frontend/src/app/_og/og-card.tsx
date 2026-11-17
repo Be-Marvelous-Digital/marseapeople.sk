@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { SITE_URL } from '@/config/seo';
 
 export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_CONTENT_TYPE = 'image/png';
+export const OG_CONTENT_TYPE = 'image/jpeg';
 
 export const DEEP = '#0a2238';
 export const PAPER = '#f3f6f7';
@@ -55,6 +55,13 @@ export async function getImageSource(image: string): Promise<string> {
   return `data:image/jpeg;base64,${file.toString('base64')}`;
 }
 
+// WhatsApp drops link previews whose image is larger than about 300 kB.
+export async function toJpegResponse(image: ImageResponse): Promise<Response> {
+  const png = Buffer.from(await image.arrayBuffer());
+  const jpeg = await sharp(png).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': OG_CONTENT_TYPE } });
+}
+
 export async function renderOgCard({ eyebrow, title, image }: OgCardProps) {
   const footer = OG_FOOTER;
   const [display, text, imageSource] = await Promise.all([
@@ -67,7 +74,7 @@ export async function renderOgCard({ eyebrow, title, image }: OgCardProps) {
     text && { name: 'Archivo', data: text, weight: 500 as const },
   ].filter((font) => font !== null);
 
-  return new ImageResponse(
+  const card = new ImageResponse(
     <div
       style={{
         display: 'flex',
@@ -146,4 +153,5 @@ export async function renderOgCard({ eyebrow, title, image }: OgCardProps) {
     </div>,
     { ...OG_SIZE, fonts },
   );
+  return toJpegResponse(card);
 }
