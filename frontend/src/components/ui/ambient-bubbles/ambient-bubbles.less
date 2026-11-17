@@ -1,0 +1,38 @@
+@import (reference) 'global.less';
+
+@max-bubbles: 24;
+
+.ambient-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  &__bubble {
+    position: absolute;
+    bottom: -1.875rem;
+    border: 0.0625rem solid fade(@paper, 55%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, fade(@white, 50%), fade(@white, 0%) 60%);
+    animation-name: rise;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .bubble-variants(@i) when (@i > 0) {
+    &__bubble:nth-child(@{i}) {
+      @size: 0.25rem + mod(@i * 7, 17) * 0.0625rem;
+      @dx: ((mod(@i * 19, 80) - 40) * 0.0625rem);
+      left: percentage((mod(@i * 61, 100) / 100));
+      width: @size;
+      height: @size;
+      animation-duration: (7s + mod(@i * 5, 9) * 1s);
+      animation-delay: (mod(@i * 3, 12) * -1s);
+      --dx: ~'@{dx}';
+    }
+
+    .bubble-variants(@i - 1);
+  }
+
+  .bubble-variants(@max-bubbles);
+}

@@ -1,0 +1,34 @@
+@import (reference) 'global.less';
+
+.home-gallery {
+  padding: @section-y @gutter;
+  background: @abyss;
+  color: @paper;
+
+  &__inner {
+    .container();
+  }
+
+  &__head {
+    .split-head();
+    margin-bottom: 2.5rem;
+  }
+
+  &__title {
+    .display(@fs-h2-xl);
+  }
+
+  &__accent {
+    .serif-italic();
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  &__actions .social-icon {
+    color: @coral;
+  }
+}

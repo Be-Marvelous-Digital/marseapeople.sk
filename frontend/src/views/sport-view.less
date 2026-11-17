@@ -1,0 +1,23 @@
+@import (reference) 'global.less';
+
+.sport-view {
+  &__details {
+    .container();
+    .auto-grid(26.25rem);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding: clamp(4rem, 10vh, 7.5rem) @gutter;
+    box-sizing: content-box;
+  }
+
+  &__gallery {
+    .container();
+    padding: 0 @gutter clamp(4rem, 10vh, 7.5rem);
+    box-sizing: content-box;
+  }
+
+  &__gallery-title {
+    .display(@fs-h2-s);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+  }
+}

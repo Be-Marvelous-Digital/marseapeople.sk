@@ -1,0 +1,28 @@
+@import (reference) 'global.less';
+
+.sport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: clamp(2.5rem, 6vh, 4rem) 0 1.25rem;
+  }
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__lead {
+    margin: 0 0 2rem;
+    font-size: @fs-16;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+}

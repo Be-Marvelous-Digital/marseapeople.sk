@@ -1,0 +1,41 @@
+@import (reference) 'global.less';
+
+.gift-teaser {
+  padding: clamp(3.75rem, 10vh, 6.875rem) @gutter;
+  background: @coral;
+  color: @ink;
+
+  &__inner {
+    .container();
+    .auto-grid(23.75rem);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  &__heading,
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  &__body {
+    gap: 1.375rem;
+  }
+
+  &__title {
+    .display(@fs-h2-gift);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: @fs-lead-l;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .pill--ink:hover {
+    background: @ink;
+    color: @paper;
+  }
+}

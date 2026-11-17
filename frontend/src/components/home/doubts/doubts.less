@@ -1,0 +1,78 @@
+@import (reference) 'global.less';
+
+.doubts {
+  padding: 0 @gutter @section-y-s;
+
+  &__inner {
+    .container();
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    margin-bottom: 2.5rem;
+  }
+
+  &__title {
+    .display(@fs-h2-l);
+    max-width: 56.25rem;
+    line-height: 0.95;
+  }
+
+  &__accent {
+    .serif-italic();
+    letter-spacing: -0.01em;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: @bp-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: @bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.625rem 1.5rem;
+    border-radius: @border-radius;
+    background: @white;
+  }
+
+  &__question {
+    margin: 0;
+    .serif-italic();
+    font-size: @fs-24;
+    line-height: 1.2;
+  }
+
+  &__answer {
+    flex: 1;
+    margin: 0;
+    font-size: @fs-16;
+    line-height: 1.55;
+    opacity: 0.8;
+    text-wrap: pretty;
+  }
+
+  &__link {
+    align-self: flex-start;
+    color: @sea;
+    font-family: @mono-font;
+    font-size: @fs-12;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

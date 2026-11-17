@@ -1,0 +1,45 @@
+@import (reference) 'global.less';
+
+.booking-progress {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 1rem clamp(1.125rem, 3vw, 2rem) 0;
+  list-style: none;
+
+  &__item {
+    flex: 1;
+  }
+
+  &__step {
+    .reset-button();
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    font-family: @mono-font;
+    font-size: @fs-12;
+    opacity: 0.55;
+
+    &::before {
+      content: '';
+      display: block;
+      height: 0.1875rem;
+      border-radius: 0.125rem;
+      background: fade(@ink, 15%);
+      transition: background 0.3s;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &--done::before {
+      background: @ink;
+    }
+
+    &--current {
+      opacity: 1;
+    }
+  }
+}

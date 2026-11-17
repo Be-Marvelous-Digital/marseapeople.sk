@@ -1,0 +1,18 @@
+@import (reference) 'global.less';
+
+.page-view {
+  padding: @page-top @gutter @section-y;
+
+  &--dark {
+    background: @abyss;
+    color: @paper;
+  }
+
+  &__inner {
+    .container();
+
+    &--wide {
+      max-width: @content-max-wide;
+    }
+  }
+}

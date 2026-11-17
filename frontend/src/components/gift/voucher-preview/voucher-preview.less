@@ -1,0 +1,158 @@
+@import (reference) 'global.less';
+
+.voucher-preview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+
+  &__stage {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: clamp(0.75rem, 2.5vw, 1.5rem);
+    border-radius: @radius-xl;
+
+    .gift-card--coral & {
+      background: fade(@ink, 12%);
+    }
+
+    .gift-card--deep & {
+      border: 0.0625rem solid fade(@mist, 30%);
+      background: radial-gradient(120% 90% at 30% 0%, @sea 0%, @deep-raised 70%);
+    }
+  }
+
+  &__image-link {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    transition: transform 0.35s @ease-out;
+
+    &:hover {
+      transform: translateY(-0.25rem) rotate(-0.5deg);
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 0.625rem;
+  }
+
+  &__download {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+    border: 0.0625rem solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: @radius-lg;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      transform 0.25s @ease-out;
+
+    &:hover {
+      border-color: currentColor;
+      background: color-mix(in srgb, currentColor 13%, transparent);
+      color: inherit;
+      transform: translateY(-0.125rem);
+
+      .voucher-preview__arrow-head {
+        animation: download-drop 0.7s @ease-out;
+      }
+    }
+  }
+
+  &__file {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 3rem;
+    border-radius: @radius-xs @radius-sm @radius-xs @radius-xs;
+    background: currentColor;
+    font-family: @mono-font;
+    font-size: @fs-11;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+
+    // text inside the solid tile needs the card background as its colour
+    .gift-card--coral & {
+      color: @coral;
+      background: @ink;
+    }
+
+    .gift-card--deep & {
+      color: @deep;
+      background: @paper;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: @fs-15;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__meta {
+    font-family: @mono-font;
+    font-size: @fs-11;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__image-link,
+    &__download {
+      transition: none;
+    }
+
+    &__download:hover .voucher-preview__arrow-head {
+      animation: none;
+    }
+  }
+}
+
+@keyframes download-drop {
+  0% {
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  41% {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,54 @@
+@import (reference) 'global.less';
+
+.places-list {
+  padding: clamp(4rem, 10vh, 7.5rem) @gutter;
+  background: @foam;
+
+  &__inner {
+    .container();
+  }
+
+  &__head {
+    .split-head();
+    margin-bottom: 2.25rem;
+  }
+
+  &__title {
+    .display(@fs-h2-m);
+    line-height: 0.92;
+  }
+
+  &__lead {
+    max-width: 23.75rem;
+    margin: 0;
+    font-size: @fs-16;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    .chip();
+    gap: 0.625rem;
+    padding: 0.625rem 1rem;
+    background: @paper;
+    font-size: @fs-15;
+    font-weight: 500;
+
+    &::before {
+      content: '';
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background: @sea;
+    }
+  }
+}

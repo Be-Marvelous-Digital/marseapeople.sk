@@ -1,0 +1,129 @@
+@import (reference) 'global.less';
+
+.tasters {
+  padding: @section-y 0 @section-y-s;
+
+  &__head {
+    .container();
+    .split-head();
+    margin-bottom: 2.5rem;
+    padding: 0 @gutter;
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  &__title {
+    .display(@fs-h2-xl);
+  }
+
+  &__accent {
+    .serif-italic();
+    letter-spacing: -0.01em;
+  }
+
+  &__lead {
+    max-width: 23.75rem;
+    margin: 0;
+    font-size: @fs-17;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+
+  &__track {
+    display: grid;
+    grid-auto-columns: minmax(16.875rem, 21.25rem);
+    grid-auto-flow: column;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.25rem @gutter 1.5rem;
+    scroll-padding-inline: @gutter;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: @border-radius;
+    background: @white;
+    scroll-snap-align: start;
+    transition:
+      transform 0.35s @ease-out,
+      box-shadow 0.35s;
+
+    &:hover {
+      box-shadow: @card-shadow;
+      transform: translateY(-0.375rem);
+    }
+  }
+
+  &__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: @foam;
+    aspect-ratio: 4 / 3;
+  }
+
+  &__image {
+    object-fit: cover;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0.875rem;
+    left: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: @radius-pill;
+    background: fade(@paper, 92%);
+    color: @ink;
+    font-family: @mono-font;
+    font-size: @fs-11;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.25rem 1.25rem 1.375rem;
+
+    .pill {
+      margin-top: auto;
+    }
+  }
+
+  &__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: @fs-21;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  &__price {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-22;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    font-size: @fs-14;
+    opacity: 0.65;
+  }
+}

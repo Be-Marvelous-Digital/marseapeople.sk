@@ -1,0 +1,131 @@
+@import (reference) 'global.less';
+
+@bubble-count: 42;
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: @z-overlay;
+  overflow: hidden;
+  pointer-events: none;
+
+  &__fill {
+    position: absolute;
+    top: -6.25rem;
+    right: -15%;
+    left: -15%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100vh + 12.5rem);
+    background: @deep;
+    transform: translateY(120vh);
+    will-change: transform;
+  }
+
+  &__intro-text {
+    display: none;
+    color: @paper;
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-curtain;
+    letter-spacing: -0.03em;
+  }
+
+  &__bubble {
+    position: absolute;
+    top: 100%;
+    border: 0.09375rem solid fade(@foam, 80%);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 32% 28%,
+      fade(@white, 70%),
+      fade(@white, 8%) 38%,
+      fade(@mist, 14%) 72%
+    );
+    box-shadow: inset -0.25rem -0.375rem 0.875rem fade(@mist, 25%);
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .bubble-variants(@i) when (@i > 0) {
+    &__bubble:nth-child(@{i}) {
+      @size: 0.5rem + pow((mod(@i * 53, 97) / 97), 2.2) * 7.5rem;
+      left: percentage((mod(@i * 37, 104) / 100)) - 2%;
+      width: @size;
+      height: @size;
+      animation-delay: (0.65s + mod(@i * 29, 24) * 0.01s);
+      animation-duration: (0.62s + mod(@i * 41, 42) * 0.01s);
+    }
+
+    .bubble-variants(@i - 1);
+  }
+
+  .bubble-variants(@bubble-count + 1);
+
+  &--intro {
+    .page-transition__fill {
+      transform: translateY(0);
+      animation: curtain-out 0.56s 0.77s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+    }
+
+    .page-transition__intro-text {
+      display: block;
+      animation:
+        intro-text-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        intro-text-out 0.2s 0.65s forwards;
+    }
+
+    .page-transition__bubble {
+      animation-name: bubble-rise;
+      animation-timing-function: cubic-bezier(0.4, 0.05, 0.25, 1);
+      animation-fill-mode: both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+}
+
+@keyframes curtain-out {
+  from {
+    transform: translateY(0);
+    border-radius: 0 0 50% 50% / 0 0 0 0;
+  }
+
+  to {
+    transform: translateY(calc(-100vh - 21.25rem));
+    border-radius: 0 0 50% 50% / 0 0 12.5rem 12.5rem;
+  }
+}
+
+@keyframes intro-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-text-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bubble-rise {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, calc(-100vh - 23rem), 0) scale(1.05);
+  }
+}

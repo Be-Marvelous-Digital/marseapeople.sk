@@ -1,0 +1,73 @@
+@import (reference) 'global.less';
+
+.bubble-cookie {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: visible;
+  animation: cookie-bob 3.2s ease-in-out infinite;
+
+  &__body {
+    fill: fade(@paper, 8%);
+    stroke: @paper;
+  }
+
+  &__shine {
+    stroke: fade(@paper, 60%);
+  }
+
+  &__chip {
+    stroke: @paper;
+
+    &--coral {
+      fill: @coral;
+      stroke: none;
+    }
+
+    &--fill {
+      fill: @paper;
+      stroke: none;
+    }
+  }
+
+  &__crumb {
+    stroke: @paper;
+    fill: none;
+    animation: crumb-float 2.4s ease-out infinite;
+
+    &--late {
+      fill: @coral;
+      stroke: none;
+      animation-delay: 1.2s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &__crumb {
+      animation: none;
+    }
+  }
+}
+
+@keyframes cookie-bob {
+  50% {
+    transform: translateY(-0.1875rem) rotate(-4deg);
+  }
+}
+
+@keyframes crumb-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0.5rem);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0.375rem, -1rem);
+  }
+}

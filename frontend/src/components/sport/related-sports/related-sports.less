@@ -1,0 +1,60 @@
+@import (reference) 'global.less';
+
+.related-sports {
+  padding: clamp(4rem, 10vh, 6.875rem) @gutter;
+  background: @foam;
+
+  &__inner {
+    .container();
+  }
+
+  &__title {
+    .display(@fs-h2-s);
+    margin-bottom: 1.75rem;
+    letter-spacing: -0.025em;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.25rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.625rem;
+    border-radius: @radius-xl;
+    background: @paper;
+    transition: background 0.2s;
+
+    &:hover {
+      background: @white;
+      color: inherit;
+    }
+  }
+
+  &__image {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: @radius-sm;
+    object-fit: cover;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__name {
+    font-weight: 700;
+    font-size: @fs-17;
+  }
+
+  &__price {
+    font-size: @fs-13;
+    opacity: 0.65;
+  }
+}

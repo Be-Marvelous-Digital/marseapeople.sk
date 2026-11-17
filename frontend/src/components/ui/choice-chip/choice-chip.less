@@ -1,0 +1,45 @@
+@import (reference) 'global.less';
+
+.choice-chip {
+  .chip();
+  gap: 0.625rem;
+  padding: 0.6875rem 1.125rem;
+  border: 0.09375rem solid @ink;
+  background: transparent;
+  color: @ink;
+  font-size: @fs-14;
+  font-weight: 600;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+
+  &--subtle {
+    padding: 0.625rem 1rem;
+    border-color: fade(@ink, 25%);
+  }
+
+  &--light&--selected,
+  &--subtle&--selected {
+    border-color: @ink;
+    background: @ink;
+    color: @paper;
+  }
+
+  &--dark {
+    padding: 0.625rem 1rem;
+    border-color: fade(@paper, 60%);
+    color: @paper;
+
+    &.choice-chip--selected {
+      background: @paper;
+      color: @ink;
+    }
+  }
+
+  &__count {
+    font-family: @mono-font;
+    font-size: @fs-11;
+    opacity: 0.6;
+  }
+}

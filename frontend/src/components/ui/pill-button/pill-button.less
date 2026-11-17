@@ -1,0 +1,115 @@
+@import (reference) 'global.less';
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0.09375rem solid transparent;
+  border-radius: @radius-pill;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    transform 0.25s,
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    transform: translateY(-0.125rem);
+  }
+
+  &--sm {
+    padding: 0.75rem 1.25rem;
+    font-size: @fs-14;
+  }
+
+  &--md {
+    padding: 0.8125rem 1.375rem;
+    font-size: @fs-15;
+    font-weight: 600;
+  }
+
+  &--lg {
+    padding: 1.0625rem 1.75rem;
+    font-size: @fs-16;
+  }
+
+  &--xl {
+    padding: 1.25rem 2rem;
+    font-size: @fs-18;
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  &--coral {
+    background: @coral;
+    color: @ink;
+
+    &:hover {
+      color: @ink;
+    }
+  }
+
+  &--ink {
+    background: @ink;
+    color: @paper;
+
+    &:hover {
+      background: @coral;
+      color: @ink;
+    }
+  }
+
+  &--paper {
+    background: @paper;
+    color: @ink;
+
+    &:hover {
+      background: @coral;
+      color: @ink;
+    }
+  }
+
+  &--outline {
+    border-color: @ink;
+    background: transparent;
+    color: @ink;
+
+    &:hover {
+      background: @ink;
+      color: @paper;
+    }
+  }
+
+  &--outline-light {
+    border-color: fade(@paper, 50%);
+    background: transparent;
+    color: @paper;
+    font-weight: 600;
+
+    &:hover {
+      background: fade(@paper, 15%);
+      color: @paper;
+    }
+  }
+
+  &--glass {
+    border-color: fade(@paper, 60%);
+    background: fade(@paper, 8%);
+    color: @paper;
+    font-weight: 600;
+    backdrop-filter: blur(0.375rem);
+
+    &:hover {
+      background: fade(@paper, 20%);
+      color: @paper;
+    }
+  }
+}

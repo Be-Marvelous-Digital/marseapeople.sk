@@ -1,0 +1,54 @@
+@import (reference) 'global.less';
+
+.sport-learn {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+
+  &__title {
+    .display(@fs-h2-s);
+    margin-bottom: 1.375rem;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 0.0625rem solid @border-color;
+    font-size: @fs-17;
+    line-height: 1.4;
+  }
+
+  &__number {
+    padding-top: 0.25rem;
+    font-family: @mono-font;
+    font-size: @fs-12;
+    color: @sea;
+  }
+
+  &__who {
+    padding: 1.625rem;
+    border-radius: @border-radius;
+    background: @foam;
+  }
+
+  &__who-label {
+    margin-bottom: 0.625rem;
+    font-size: @fs-11;
+    letter-spacing: 0.12em;
+  }
+
+  &__who-text {
+    margin: 0;
+    font-size: @fs-17;
+    line-height: 1.5;
+  }
+}

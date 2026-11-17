@@ -1,0 +1,45 @@
+@import (reference) 'global.less';
+
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: @fs-13;
+  font-weight: 600;
+
+  &__control {
+    padding: 0.9375rem 1rem;
+    border: 0.09375rem solid @border-color-strong;
+    border-radius: @radius-md;
+    outline: none;
+    font-size: @fs-16;
+    font-weight: 400;
+    resize: vertical;
+    transition: border-color 0.2s;
+
+    &:focus-visible {
+      border-color: @ink;
+      outline: 0.125rem solid @coral;
+      outline-offset: 0.0625rem;
+    }
+
+    &--white {
+      background: @white;
+    }
+
+    &--paper {
+      background: @paper;
+    }
+
+    &--invalid {
+      border-color: @coral;
+    }
+  }
+
+  &__error {
+    color: darken(@coral, 22%);
+    font-size: @fs-13;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+}

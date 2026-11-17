@@ -1,0 +1,9 @@
+import type { MetadataRoute } from 'next';
+import { PRIVATE_PATHS, SITE_URL } from '@/config/seo';
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', ...PRIVATE_PATHS] }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+  };
+}

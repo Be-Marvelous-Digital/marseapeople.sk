@@ -1,0 +1,117 @@
+@import (reference) 'global.less';
+
+.instructor-club {
+  padding: 0 @gutter @section-y;
+  background: @deep;
+  color: @paper;
+
+  &__grid {
+    .container();
+    .auto-grid(25rem);
+    gap: 1rem;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.375rem;
+    margin: 0;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    border-radius: @radius-panel;
+
+    &--quote {
+      background: @paper;
+      color: @ink;
+    }
+
+    &--club {
+      background: @deep-raised;
+    }
+  }
+
+  &__quote {
+    margin: 0;
+    .serif-italic();
+    font-size: @fs-quote;
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: auto;
+  }
+
+  &__avatar {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__name {
+    display: block;
+    font-weight: 700;
+    font-size: @fs-18;
+  }
+
+  &__role {
+    display: block;
+    font-size: @fs-14;
+    opacity: 0.7;
+  }
+
+  &__club-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__club-note {
+    font-size: @fs-13;
+    opacity: 0.7;
+  }
+
+  &__club-text {
+    margin: 0;
+    font-size: @fs-16;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  &__members {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.0625rem;
+
+    @media (max-width: (@bp-md - 1px)) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    margin: auto 0 0;
+    padding: 0;
+    background: fade(@paper, 12%);
+    list-style: none;
+  }
+
+  &__member {
+    padding: 0.875rem 0.75rem;
+    background: @deep-raised;
+    text-align: center;
+  }
+
+  &__member-name {
+    font-weight: 600;
+    font-size: @fs-15;
+  }
+
+  &__member-detail {
+    margin-top: 0.25rem;
+    font-family: @mono-font;
+    font-size: @fs-11;
+    opacity: 0.6;
+  }
+}

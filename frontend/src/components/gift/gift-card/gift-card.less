@@ -1,0 +1,99 @@
+@import (reference) 'global.less';
+
+.gift-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+  min-height: 32.5rem;
+  padding: clamp(1.75rem, 3vw, 3rem);
+  border-radius: @radius-hero;
+
+  &--coral {
+    background: @coral;
+    color: @ink;
+
+    .pill--ink:hover {
+      background: @ink;
+      color: @paper;
+    }
+  }
+
+  &--deep {
+    background: @deep;
+    color: @paper;
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: @mono-font;
+    font-size: @fs-12;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &--deep &__meta {
+    color: @mist;
+  }
+
+  &__title {
+    .display(@fs-h2-card);
+    line-height: 0.92;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: @fs-17;
+    line-height: 1.5;
+  }
+
+  &--deep &__text {
+    opacity: 0.85;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__chip {
+    padding: 0.5625rem 0.9375rem;
+    border-radius: @radius-pill;
+    background: @ink;
+    color: @paper;
+    font-size: @fs-14;
+    font-weight: 600;
+  }
+
+  &__facts {
+    margin: auto 0 0;
+  }
+
+  &__fact {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.875rem 0;
+    border-top: 0.0625rem solid @border-color-inverse;
+    font-size: @fs-15;
+
+    dt {
+      opacity: 0.7;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  & > .pill:last-child {
+    margin-top: auto;
+  }
+
+  &__facts + .pill {
+    margin-top: 0;
+  }
+}

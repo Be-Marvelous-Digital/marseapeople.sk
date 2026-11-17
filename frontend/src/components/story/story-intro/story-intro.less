@@ -1,0 +1,32 @@
+@import (reference) 'global.less';
+
+.story-intro {
+  padding: @page-top @gutter clamp(4rem, 10vh, 6.875rem);
+  background: @deep;
+  color: @paper;
+
+  &__inner {
+    .container();
+  }
+
+  &__accent {
+    color: @coral;
+  }
+
+  &__columns {
+    .auto-grid(23.75rem);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(3rem, 8vh, 5rem);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: @fs-story;
+    line-height: 1.5;
+    text-wrap: pretty;
+
+    &--muted {
+      opacity: 0.75;
+    }
+  }
+}

@@ -1,0 +1,60 @@
+@import (reference) 'global.less';
+
+.booking-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1rem clamp(1.125rem, 3vw, 2rem) 1.25rem;
+  border-top: 0.0625rem solid fade(@ink, 10%);
+  background: @white;
+
+  &__summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: @fs-14;
+  }
+
+  &__text {
+    line-height: 1.4;
+    opacity: 0.75;
+  }
+
+  &__total {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-20;
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  &__back {
+    padding: 0.9375rem 1.375rem;
+    border: 0.09375rem solid fade(@ink, 25%);
+    border-radius: @radius-pill;
+    background: none;
+    font-weight: 600;
+  }
+
+  &__next {
+    flex: 1;
+    padding: 1rem 1.375rem;
+    border: 0;
+    border-radius: @radius-pill;
+    background: @coral;
+    color: @ink;
+    font-weight: 700;
+    font-size: @fs-16;
+    transition: background 0.2s;
+
+    &[aria-disabled='true'] {
+      background: fade(@ink, 12%);
+      cursor: not-allowed;
+    }
+  }
+}

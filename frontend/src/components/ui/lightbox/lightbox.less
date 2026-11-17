@@ -1,0 +1,81 @@
+@import (reference) 'global.less';
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: @z-lightbox;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 5vw, 5rem);
+  background: @lightbox-bg;
+  color: @paper;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-out;
+  }
+
+  &__frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__image {
+    object-fit: contain;
+    border-radius: @radius-sm;
+  }
+
+  &__nav,
+  &__close {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.09375rem solid fade(@paper, 40%);
+    border-radius: 50%;
+    color: @paper;
+  }
+
+  &__nav {
+    top: 50%;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: fade(@abyss, 40%);
+    font-size: @fs-20;
+    transform: translateY(-50%);
+
+    &--prev {
+      left: 1rem;
+    }
+
+    &--next {
+      right: 1rem;
+    }
+  }
+
+  &__close {
+    top: 0.875rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+  }
+
+  &__count {
+    position: absolute;
+    top: 1.25rem;
+    right: 0;
+    left: 0;
+    font-family: @mono-font;
+    font-size: @fs-12;
+    text-align: center;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}

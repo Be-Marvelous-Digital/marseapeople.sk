@@ -1,0 +1,32 @@
+@import (reference) 'global.less';
+
+.marquee {
+  overflow: hidden;
+  padding: 1rem 0;
+  background: @coral;
+  color: @ink;
+  white-space: nowrap;
+
+  &__track {
+    display: inline-flex;
+    gap: 2.5rem;
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-22;
+    letter-spacing: 0.01em;
+    animation: marquee 38s linear infinite;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  &__ring {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border: 0.125rem solid @ink;
+    border-radius: 50%;
+  }
+}

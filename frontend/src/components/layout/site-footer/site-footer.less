@@ -1,0 +1,104 @@
+@import (reference) 'global.less';
+
+.site-footer {
+  padding: 3.5rem @gutter 2rem;
+  background: @abyss;
+  color: @paper;
+
+  &__grid {
+    .container();
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+    gap: 2.25rem;
+  }
+
+  &__about,
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    font-size: @fs-15;
+  }
+
+  &__about {
+    gap: 0.875rem;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__wordmark {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-18;
+  }
+
+  &__wordmark-sub {
+    .serif-italic();
+  }
+
+  &__tagline {
+    margin: 0;
+    font-size: @fs-14;
+    line-height: 1.6;
+    opacity: 0.65;
+  }
+
+  &__heading {
+    margin-bottom: 0.25rem;
+    font-family: @mono-font;
+    font-size: @fs-11;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  &__link {
+    opacity: 0.85;
+  }
+
+  &__icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    svg {
+      color: @coral;
+    }
+  }
+
+  &__credit {
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  &__consent {
+    .reset-button();
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    cursor: pointer;
+  }
+
+  &__bottom {
+    .container();
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 0.0625rem solid fade(@paper, 10%);
+    font-size: @fs-12;
+    opacity: 0.5;
+  }
+}

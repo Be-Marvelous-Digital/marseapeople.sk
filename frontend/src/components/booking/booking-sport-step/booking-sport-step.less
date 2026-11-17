@@ -1,0 +1,93 @@
+@import (reference) 'global.less';
+
+.booking-sport-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1.625rem;
+
+  &__title {
+    margin: 0;
+    font-size: @fs-28;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  &__label {
+    .mono-label();
+    opacity: 0.6;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__program {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+    border: 0.125rem solid transparent;
+    border-radius: @radius-lg;
+    background: @white;
+    text-align: left;
+    transition: border-color 0.2s;
+
+    &--selected {
+      border-color: @ink;
+    }
+  }
+
+  &__radio {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0.125rem solid @ink;
+    border-radius: 50%;
+
+    &::after {
+      content: '';
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+    }
+  }
+
+  &__program--selected &__radio::after {
+    background: @ink;
+  }
+
+  &__program-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.1875rem;
+  }
+
+  &__program-name {
+    font-weight: 700;
+    font-size: @fs-16;
+  }
+
+  &__program-detail {
+    font-size: @fs-13;
+    opacity: 0.6;
+  }
+
+  &__price {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-18;
+    white-space: nowrap;
+  }
+}

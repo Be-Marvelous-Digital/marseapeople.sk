@@ -1,0 +1,65 @@
+@import (reference) 'global.less';
+
+.manifest {
+  .container();
+  padding: clamp(5rem, 13vh, 10rem) @gutter;
+
+  &__eyebrow {
+    margin-bottom: 1.75rem;
+  }
+
+  &__text {
+    max-width: 75rem;
+    margin: 0;
+    font-size: @fs-manifest;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  &__accent {
+    .serif-italic();
+    color: @sea;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.0625rem;
+    margin: clamp(3rem, 8vh, 5.625rem) 0 0;
+
+    @media (max-width: (@bp-md - 1px)) {
+      grid-template-columns: 1fr;
+    }
+    border-top: 0.0625rem solid @border-color;
+    border-bottom: 0.0625rem solid @border-color;
+    background: @border-color;
+  }
+
+  &__fact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.75rem 1.5rem;
+    background: @paper;
+    text-align: center;
+  }
+
+  &__value {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-fact;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  &__label {
+    max-width: 16.25rem;
+    margin: 0;
+    font-size: @fs-15;
+    line-height: 1.4;
+    opacity: 0.75;
+  }
+}

@@ -1,0 +1,38 @@
+@import (reference) 'global.less';
+
+.sport-level {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  font-size: @fs-15;
+
+  &__badge {
+    .chip();
+    gap: 0.375rem;
+    padding: 0.4375rem 0.875rem;
+    border: 0.0625rem solid @border-color-strong;
+    font-weight: 700;
+
+    &--beginner {
+      border-color: transparent;
+      background: @foam;
+      color: @sea;
+    }
+  }
+
+  &__note {
+    opacity: 0.7;
+  }
+
+  &__start {
+    flex-basis: 100%;
+  }
+
+  &__link {
+    color: @sea;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+  }
+}

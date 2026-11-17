@@ -1,0 +1,31 @@
+@import (reference) 'global.less';
+
+.booking-contact-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__topic {
+    .mono-label();
+    color: @sea;
+  }
+
+  &__title {
+    margin: 0 0 0.375rem;
+    font-size: @fs-28;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  &__note {
+    margin: 0;
+    font-size: @fs-12;
+    line-height: 1.5;
+    opacity: 0.55;
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.1875rem;
+    }
+  }
+}

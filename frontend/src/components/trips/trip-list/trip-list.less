@@ -1,0 +1,38 @@
+@import (reference) 'global.less';
+
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 8vh, 6rem);
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: clamp(2.5rem, 6vh, 4rem) 0 clamp(2.5rem, 6vh, 4rem);
+  }
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .layer-icon {
+      margin-left: -0.25rem;
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    font-size: @fs-17;
+  }
+
+  &__reset {
+    .reset-button();
+    color: @sea;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

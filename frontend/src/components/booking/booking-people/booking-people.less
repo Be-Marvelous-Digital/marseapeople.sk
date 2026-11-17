@@ -1,0 +1,37 @@
+@import (reference) 'global.less';
+
+.booking-people {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.75rem 0.75rem 1.125rem;
+  border-radius: @radius-lg;
+  background: @white;
+
+  &__label {
+    font-weight: 700;
+  }
+
+  &__counter {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  &__button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0.09375rem solid @border-color-strong;
+    border-radius: 50%;
+    background: none;
+    font-size: @fs-20;
+  }
+
+  &__count {
+    min-width: 1.5rem;
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-22;
+    text-align: center;
+  }
+}

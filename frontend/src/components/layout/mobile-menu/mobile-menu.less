@@ -1,0 +1,213 @@
+@import (reference) 'global.less';
+
+@menu-origin: calc(100% - 2.75rem) 2.25rem;
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: @z-menu;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  overflow: hidden;
+  padding: 6.875rem 1.5rem 2.5rem;
+  background: @deep;
+  color: @paper;
+  clip-path: circle(0 at @menu-origin);
+  visibility: hidden;
+  transition:
+    clip-path 0.55s @ease-out,
+    visibility 0s linear 0.55s;
+
+  &--open {
+    clip-path: circle(150% at @menu-origin);
+    visibility: visible;
+    transition:
+      clip-path 0.7s @ease-out,
+      visibility 0s;
+  }
+
+  &__nav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__link,
+  &__actions {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.3s,
+      transform 0.45s @ease-out;
+  }
+
+  &__link {
+    padding: 0.5rem 0;
+    border-bottom: 0.0625rem solid fade(@paper, 12%);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-36;
+  }
+
+  &__actions {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+
+    .pill {
+      justify-content: center;
+    }
+  }
+
+  &__call {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    border: 0.0625rem solid fade(@paper, 22%);
+    border-radius: @radius-pill;
+    background: fade(@paper, 8%);
+    backdrop-filter: blur(0.5rem);
+    transition:
+      background 0.25s,
+      border-color 0.25s;
+
+    &:hover,
+    &:focus-visible {
+      border-color: @coral;
+      background: fade(@coral, 14%);
+      color: inherit;
+    }
+  }
+
+  &__call-icon {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: @coral;
+    color: @ink;
+    font-size: @fs-20;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 0.125rem solid @coral;
+      border-radius: 50%;
+      animation: call-ripple 2.4s ease-out infinite;
+    }
+
+    &::after {
+      animation-delay: 1.2s;
+    }
+
+    .phone-icon {
+      animation: call-ring 2.4s ease-in-out infinite;
+    }
+  }
+
+  &__call-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__call-label {
+    .mono-label();
+    color: @mist;
+  }
+
+  &__call-number {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: @fs-22;
+    letter-spacing: -0.01em;
+  }
+
+  &__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: center;
+    font-size: @fs-14;
+    opacity: 0.7;
+  }
+
+  &--open &__link {
+    opacity: 1;
+    transform: none;
+  }
+
+  &--open &__actions {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.45s;
+  }
+
+  each(range(1, 8), {
+    &--open &__link:nth-child(@{value}) {
+      transition-delay: (0.12s + @value * 0.05s);
+    }
+  });
+
+  @media (min-width: @bp-lg) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &--open {
+      clip-path: none;
+      transition: visibility 0s;
+    }
+
+    &__link,
+    &__actions {
+      transition: none;
+    }
+
+    &__call-icon::before,
+    &__call-icon::after,
+    &__call-icon .phone-icon {
+      animation: none;
+    }
+  }
+}
+
+@keyframes call-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes call-ring {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+
+  66%,
+  78% {
+    transform: rotate(-14deg);
+  }
+
+  72%,
+  84% {
+    transform: rotate(14deg);
+  }
+}
