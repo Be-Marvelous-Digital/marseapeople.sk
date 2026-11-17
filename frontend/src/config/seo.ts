@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SPORTS } from '@/content/sports';
 import type { Sport } from '@/content/sports';
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://marsea-people.vercel.app';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.marseapeople.sk';
 export const SITE_NAME = 'Marsea People';
 
 export interface PageSeo {
