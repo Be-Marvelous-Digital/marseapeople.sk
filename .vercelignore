@@ -5,3 +5,4 @@
 **/.env*
 .claude
 *.tsbuildinfo
+frontend/public/_img

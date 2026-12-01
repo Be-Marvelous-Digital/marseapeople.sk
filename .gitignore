@@ -10,3 +10,4 @@ next-env.d.ts
 brand-guide/
 .DS_Store
 .playwright-mcp
+frontend/public/_img

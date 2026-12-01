@@ -1,5 +1,6 @@
 import path from 'node:path';
 import type { NextConfig } from 'next';
+import IMAGE_WIDTHS from './src/image-widths.json';
 
 const lessRule = {
   loaders: [
@@ -20,7 +21,10 @@ const nextConfig: NextConfig = {
     rules: { '*.less': lessRule },
   },
   images: {
-    formats: ['image/avif', 'image/webp'],
+    loader: 'custom',
+    loaderFile: './src/image-loader.ts',
+    imageSizes: IMAGE_WIDTHS.slice(0, 1),
+    deviceSizes: IMAGE_WIDTHS.slice(1),
   },
 };
 
